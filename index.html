@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA AI</title>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    color-scheme: dark;
+    --bg: #080b12;
+    --panel: #0e1420;
+    --border: #233247;
+    --text: #dce6f3;
+    --muted: #91a2b8;
+    --accent: #62b6ff;
+    --code: #080e18;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 45px 20px;
+    background:
+        radial-gradient(ellipse at 50% 0%, #142c48 0%, transparent 45%),
+        var(--bg);
+    color: var(--text);
+    font-family: Inter, sans-serif;
+    line-height: 1.8;
+}
+
+main {
+    max-width: 1050px;
+    margin: auto;
+}
+
+#readme {
+    padding: clamp(24px, 5vw, 65px);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 25px 90px #0007;
+    overflow-wrap: anywhere;
+}
+
+#readme > div:first-child {
+    text-align: center;
+}
+
+#readme h1 {
+    color: #f4f8ff;
+    font-size: clamp(42px, 8vw, 72px);
+    letter-spacing: -3px;
+    line-height: 1.2;
+}
+
+#readme h2 {
+    margin-top: 55px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--border);
+    color: #f1f6fd;
+    font-size: 27px;
+    scroll-margin-top: 25px;
+}
+
+#readme h3 {
+    margin-top: 30px;
+    color: #b8dcff;
+    font-size: 19px;
+}
+
+#readme p {
+    margin: 15px 0;
+}
+
+#readme a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+#readme a:hover {
+    text-decoration: underline;
+}
+
+#readme strong {
+    color: #f4f8ff;
+}
+
+#readme blockquote {
+    margin: 24px 0;
+    padding: 17px 22px;
+    background: #62b6ff12;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    color: #c8d9eb;
+}
+
+#readme table {
+    width: 100%;
+    margin: 24px 0;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 14px;
+}
+
+#readme th,
+#readme td {
+    padding: 13px 16px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+#readme th {
+    background: #172438;
+    color: #b8dcff;
+}
+
+#readme tr:nth-child(even) {
+    background: #ffffff05;
+}
+
+#readme pre {
+    padding: 20px;
+    overflow-x: auto;
+    background: var(--code);
+    border: 1px solid #23364d;
+    border-radius: 11px;
+    color: #b9d9fa;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+#readme :not(pre) > code {
+    padding: 3px 7px;
+    background: #19283b;
+    border: 1px solid #2b405b;
+    border-radius: 5px;
+    color: #9ed2ff;
+    font-size: .88em;
+}
+
+#readme hr {
+    margin: 35px 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+}
+
+#readme img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+#readme ul,
+#readme ol {
+    padding-left: 26px;
+}
+
+#readme li {
+    margin: 8px 0;
+}
+
+#readme input[type="checkbox"] {
+    accent-color: var(--accent);
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 12px;
+    }
+
+    #readme {
+        padding: 22px 16px;
+        border-radius: 13px;
+    }
+
+    #readme h2 {
+        font-size: 23px;
+    }
+
+    #readme table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    #readme pre {
+        padding: 14px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+    <article id="readme"></article>
+</main>
+
+<script>
+const README_URL =
+    "https://raw.githubusercontent.com/Paras367/NOVA_AI/main/README.md";
+
+async function loadReadme() {
+    const container = document.getElementById("readme");
+
+    try {
+        const response = await fetch(README_URL, {
+            cache: "no-cache"
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve README.md");
+        }
+
+        const markdown = await response.text();
+
+        marked.setOptions({
+            gfm: true,
+            breaks: false
+        });
+
+        container.innerHTML = marked.parse(markdown);
+
+    } catch (error) {
+        container.textContent = error.message;
+    }
+}
+
+loadReadme();
+</script>
+
+</body>
+</html>

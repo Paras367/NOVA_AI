@@ -1,0 +1,30 @@
+{
+ "pairs": {
+  "grammar": [["The girl ", "is reading a book.", "are reading a book."], ["Two birds ", "are on the tree.", "is on the tree."],
+    ["Yesterday he ", "walked to school.", "walking to school."], ["She has ", "an apple.", "a apple."],
+    ["I ", "am very happy.", "is very happy."], ["The dogs ", "were hungry.", "was hungry."]],
+  "word_meaning": [["The farmer drank a glass of ", "water.", "chair."], ["At night we see the ", "moon.", "soup."],
+    ["He was hungry, so he ", "ate food.", "read rain."], ["A fish can ", "swim.", "type."],
+    ["She planted a seed in the ", "soil.", "song."], ["We sleep on a ", "bed.", "law."]],
+  "pronoun": [["I bought a laptop yesterday. It is very fast. The fast thing is the ", "laptop.", "market."],
+    ["Ravi gave Meera a kite. She thanked him. The one who said thanks was ", "Meera.", "Ravi."],
+    ["The cup fell on the floor and it broke. What broke was the ", "cup.", "sky."],
+    ["Simran called Aman because she needed help. Help was needed by ", "Simran.", "Aman."]],
+  "context": [["My friend is Neha. She likes mangoes. My friend is called ", "Neha.", "Ravi."],
+    ["The shop opens at nine. It is now eight, so the shop is ", "closed.", "open."],
+    ["Arjun went to the library. Arjun is now at the ", "library.", "river."]],
+  "negation": [["The box is not empty. So the box has ", "something in it.", "nothing in it."],
+    ["He did not go to school. He stayed ", "at home.", "at school."],
+    ["It is not hot today. The day is ", "cool.", "hot."]]
+ },
+ "answers": {
+  "paraphrase": [["Can you say what water is made of?", ["hydrogen", "H2O"]], ["Explain to me the meaning of gravity.", ["force", "pull"]],
+    ["Tell me which language Python is.", ["programming"]], ["How might someone conserve water?", ["tap", "leak", "rain"]]],
+  "instruction": [["Say only the word yes.", ["yes"]], ["Name one planet.", ["Earth", "Mars", "Venus", "Jupiter"]],
+    ["Count from one to three.", ["1, 2, 3", "one, two, three"]]]
+ },
+ "creative": ["Write a story about a robot that discovers music.", "Invent a fictional planet.",
+   "Explain gravity to a five-year-old.", "Write two emails asking for leave."],
+ "story_starts": ["One morning,", "Once there was a robot", "The new planet"],
+ "code": ["Write a Python function that adds expenses.", "Write Python to print numbers from 1 to 10."]
+}
